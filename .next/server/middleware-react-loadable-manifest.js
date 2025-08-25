@@ -1,0 +1,1 @@
+self.__REACT_LOADABLE_MANIFEST="{\"pages\\\\index.tsx -> @/components/auth/LoginScreen\":{\"id\":\"pages\\\\index.tsx -> @/components/auth/LoginScreen\",\"files\":[\"static/chunks/src_components_auth_LoginScreen_tsx.js\"]}}"

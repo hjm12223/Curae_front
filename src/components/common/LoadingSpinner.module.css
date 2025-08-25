@@ -1,0 +1,182 @@
+/* 로딩 스피너 컨테이너 */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* 전체 화면 오버레이 */
+.fullScreenOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* 전체 화면 콘텐츠 */
+.fullScreenContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* 스피너 기본 스타일 */
+.spinner {
+  position: relative;
+  display: inline-block;
+}
+
+/* 스피너 링 애니메이션 */
+.spinnerRing {
+  position: absolute;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.spinnerRing:nth-child(1) {
+  animation-delay: -0.45s;
+}
+
+.spinnerRing:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.spinnerRing:nth-child(3) {
+  animation-delay: -0.15s;
+}
+
+/* 스피너 크기별 스타일 */
+.small .spinnerRing {
+  width: 20px;
+  height: 20px;
+  border-width: 2px;
+}
+
+.medium .spinnerRing {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+}
+
+.large .spinnerRing {
+  width: 48px;
+  height: 48px;
+  border-width: 4px;
+}
+
+/* 스피너 색상별 스타일 */
+.primary .spinnerRing {
+  border-top-color: #4f46e5;
+}
+
+.secondary .spinnerRing {
+  border-top-color: #7c3aed;
+}
+
+.white .spinnerRing {
+  border-top-color: #ffffff;
+}
+
+/* 회전 애니메이션 */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 로딩 메시지 */
+.message {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+  text-align: center;
+  font-weight: 500;
+}
+
+.fullScreenContent .message {
+  color: #374151;
+  font-size: 1rem;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 480px) {
+  .fullScreenContent {
+    padding: 30px 24px;
+    margin: 20px;
+  }
+  
+  .message {
+    font-size: 0.8rem;
+  }
+  
+  .fullScreenContent .message {
+    font-size: 0.9rem;
+  }
+}
+
+/* 다크 모드 지원 */
+@media (prefers-color-scheme: dark) {
+  .fullScreenContent {
+    background: rgba(31, 41, 55, 0.95);
+  }
+  
+  .message {
+    color: #d1d5db;
+  }
+  
+  .fullScreenContent .message {
+    color: #f9fafb;
+  }
+}
+
+/* 접근성 개선 */
+.spinner {
+  /* 스크린 리더가 애니메이션을 무시하도록 설정 */
+  animation-play-state: running;
+}
+
+/* 고대비 모드 지원 */
+@media (prefers-contrast: high) {
+  .spinnerRing {
+    border-width: 3px;
+  }
+  
+  .small .spinnerRing {
+    border-width: 3px;
+  }
+  
+  .medium .spinnerRing {
+    border-width: 4px;
+  }
+  
+  .large .spinnerRing {
+    border-width: 5px;
+  }
+}
+
+/* 애니메이션 감소 설정 지원 */
+@media (prefers-reduced-motion: reduce) {
+  .spinnerRing {
+    animation-duration: 2s;
+  }
+}
+
